@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="ambient-orb orb-one"></div>
+  <div class="ambient-orb orb-two"></div>
+
+  <main class="app-shell">
+    <section class="panel">
+      <div class="top-bar">
+        <span class="pill-tag">BODY COMPOSITION</span>
+        <span class="live-dot">LIVE METRIC</span>
+      </div>
+
+      <h1 class="title">BMI Calculator</h1>
+      <p class="subtitle">Precision body mass index with real-time range positioning.</p>
+
+      <form id="bmiForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="weight">Body Weight</label>
+          <div class="input-box">
+            <input
+              type="number"
+              id="weight"
+              placeholder="72"
+              step="0.1"
+              min="1"
+              max="500"
+              required
+            />
+            <span class="suffix">KG</span>
+          </div>
+        </div>
+
+        <div class="height-row">
+          <div class="field">
+            <label for="feet">Height (Feet)</label>
+            <div class="input-box">
+              <input
+                type="number"
+                id="feet"
+                placeholder="5"
+                step="0.1"
+                min="1"
+                max="9"
+                required
+              />
+              <span class="suffix">FT</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inches">Inches <span class="optional">(optional)</span></label>
+            <div class="input-box">
+              <input
+                type="number"
+                id="inches"
+                placeholder="7"
+                step="0.5"
+                min="0"
+                max="11.9"
+              />
+              <span class="suffix">IN</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="errorMsg" class="error-text" role="alert"></p>
+
+        <div class="actions">
+          <button type="submit" id="calcBtn" class="btn-calc">
+            <span id="btnText">Analyze BMI</span>
+            <svg id="btnArrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+            <span id="btnSpinner" class="spinner is-hidden"></span>
+          </button>
+          <button type="button" id="resetBtn" class="btn-clear">Clear</button>
+        </div>
+      </form>
+
+      <!-- Loading Skeleton Box -->
+      <div id="loadingCard" class="loading-card is-hidden">
+        <div class="pulse-ring"></div>
+        <p class="loading-title">Calculating Body Composition...</p>
+        <span class="loading-sub">Mapping height & weight metrics</span>
+      </div>
+
+      <!-- Result Card -->
+      <div id="resultCard" class="result-card is-hidden" aria-live="polite">
+        <div class="score-header">
+          <div>
+            <span class="score-caption">CALCULATED INDEX</span>
+            <div id="bmiScore" class="score-value">--.-</div>
+          </div>
+          <span id="statusBadge" class="status-badge">Balanced</span>
+        </div>
+
+        <div class="scale-container">
+          <div class="scale-track">
+            <div class="seg seg-under" title="Underweight (< 18.5)"></div>
+            <div class="seg seg-normal" title="Normal (18.5 - 24.9)"></div>
+            <div class="seg seg-over" title="Overweight (25 - 29.9)"></div>
+            <div class="seg seg-obese" title="Obese (30+)"></div>
+            <div id="scaleMarker" class="scale-marker" style="left: 0%;"></div>
+          </div>
+          <div class="scale-labels">
+            <span>15</span>
+            <span>18.5</span>
+            <span>25</span>
+            <span>30</span>
+            <span>40</span>
+          </div>
+        </div>
+
+        <p id="insightText" class="insight-text"></p>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
